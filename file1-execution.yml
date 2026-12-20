@@ -1,0 +1,9 @@
+---
+ name: sample playbppk
+ hosts: all
+ tasks:
+   - name: install apache
+     webserver:
+      ansible.builtin.yum:
+       name: httpd
+       state: present
