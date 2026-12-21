@@ -8,7 +8,7 @@
        ansible.builtin.dnf:
          name: httpd
          state: present
-      - name: start and enable apache webserver
+     - name: start and enable apache webserver
         ansible.builtin.service:
           name: httpd
           state: started
