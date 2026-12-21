@@ -1,0 +1,23 @@
+
+---
+- name: PB on project
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+
+    - name: Start and enable Apache
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Add content to index.html
+      ansible.builtin.copy:
+        content: "<html><body><h1>My college name is KPRIT</h1></body></html>"
+        dest: /var/www/html/index.html
+        mode: '0644'
