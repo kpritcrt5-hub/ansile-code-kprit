@@ -35,8 +35,14 @@
           <img src="docker-architecture.jpeg"
                alt="Docker Architecture"
                width="700">
-
+          <h2>Done by:</h2>
+          <p>Kandikatla Navya 24RA1A05H2</p>
           </body>
           </html>
         dest: /var/www/html/index.html
+        mode: '0644'
+    - name: Copy Docker architecture image
+      ansible.builtin.copy:
+        src: docker-architecture.jpeg
+        dest: /var/www/html/docker-architecture.jpeg
         mode: '0644'
